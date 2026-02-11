@@ -193,7 +193,11 @@ pub struct Stake<'info> {
     pub stake_mint_authority: UncheckedAccount<'info>,
 
     // Associated Token Account 💰 for User to receive 🥩
-    #[account(mut)]
+    #[account(
+        mut,
+        token::mint = stake_mint,
+        token::authority = user_beef_token_bag_authority,
+    )]
     pub user_stake_token_bag: Account<'info, TokenAccount>,
 
 
@@ -204,7 +208,11 @@ pub struct Stake<'info> {
     // ***********
 
     // Associated Token Account for User which holds 🐮.
-    #[account(mut)]
+    #[account(
+        mut,
+        token::mint = beef_mint,
+        token::authority = user_beef_token_bag_authority,
+    )]
     pub user_beef_token_bag: Account<'info, TokenAccount>,
 
     // The authority allowed to mutate the above ⬆️
@@ -245,7 +253,11 @@ pub struct UnStake<'info> {
     pub stake_mint: Account<'info, Mint>,
 
     // see `token::Burn.to`
-    #[account(mut)]
+    #[account(
+        mut,
+        token::mint = stake_mint,
+        token::authority = user_stake_token_bag_authority,
+    )]
     pub user_stake_token_bag: Account<'info, TokenAccount>,
 
     // The authority allowed to mutate the above ⬆️
@@ -266,7 +278,11 @@ pub struct UnStake<'info> {
     pub program_beef_token_bag: Account<'info, TokenAccount>,
 
     // see `token::Transfer.to`
-    #[account(mut)]
+    #[account(
+        mut,
+        token::mint = beef_mint,
+        token::authority = user_stake_token_bag_authority,
+    )]
     pub user_beef_token_bag: Account<'info, TokenAccount>,
 
     // Require for the PDA above ⬆️
